@@ -473,7 +473,7 @@ the options given on the command line.
 
 | Key | Action | Explanation |
 |---|---|---|
-| `c` | Client table on or off | Hides or shows the per-process table. While hidden, the process scan stops, which saves a little CPU. Showing it again restarts its averages. |
+| `c` | Client table on or off | Hides or shows the per-process table. When the table is hidden, Intel i915 skips the process scan. AMD continues scanning to measure engine utilisation. Showing it again restarts its averages. |
 | `h` | History graph on or off | Hides or shows the ten-minute graph; the client table moves up to use the space. Press `h` again to bring it back. |
 | `g` | Cycle cards | On a machine with two or more cards: all cards → first → second → … → all. With one card it does nothing. The order is that of `--list`. |
 | `s` | Damping on or off | Switches between damped bars (rise fast, fall slowly) and raw bars that jump to each new sample. Figures are always raw. |
