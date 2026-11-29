@@ -11,7 +11,7 @@ built on the kernel's own counters.** It shows how busy every engine of the card
 GPU actually ran at, temperature, power, video memory, and which process — in which container or
 virtual machine — is using the card.
 
-![igtop monitoring an Intel Arc A380 during a hardware transcode](docs/images/igtop-arc-a380-transcode.png)
+![igtop monitoring an Intel Arc A380 during a remote-desktop session](docs/images/igtop-arc-a380-transcode.png)
 
 igtop is an independent project. It is not affiliated with Intel or AMD and is not part of Intel's
 `igt-gpu-tools`.
@@ -100,22 +100,20 @@ daemon, and keeps no configuration or state files.
 
 ## 3. Screenshots
 
-All screenshots are genuine captures of igtop running on real hardware. Identifiers that would
-reveal the machine they were taken on are redacted: in the newer captures, `•` characters replace
-the host name, PCI address, process ID and container number; the two older transcoding captures use
-a substitute host name (`media`), an example PCI address and an example container label.
+The Intel screenshots show igtop 0.2.3 on a Proxmox VE host during a remote-desktop session.
+The host appears as `demo`. Bullets replace the PCI address and process IDs.
 
-**Intel Arc A380 during a hardware transcode** — the video engines (`vcs0`, `vcs1`) and the
-video-enhance engine (`vecs0`) are busy; the client table names the transcoder and its container.
+**Intel Arc A380 during a remote-desktop session** — the `vcs0` video engine is active, and
+the client table shows the video-engine use attributed to `krdpserver`.
 
-![igtop: Arc A380 transcoding](docs/images/igtop-arc-a380-transcode.png)
+![igtop 0.2.3 showing Arc A380 video activity and the remote-desktop client](docs/images/igtop-arc-a380-transcode.png)
 
-**AMD Radeon RX 6950 XT during a VA-API transcode** — real-time playback, a full-speed burst, then a
+**AMD Radeon RX 6950 XT during a VA-API transcode (earlier release)** — real-time playback, a full-speed burst, then a
 4K HEVC pass, visible in the history graph.
 
 ![igtop: Radeon RX 6950 XT transcoding](docs/images/igtop-radeon-transcode.png)
 
-**Arc A380 nearly idle, with each area numbered** — explained in
+**Arc A380 with each area numbered** — explained in
 [Understanding the Interface](#8-understanding-the-interface).
 
 ![igtop: annotated interface](docs/images/igtop-interface-annotated.png)
@@ -567,7 +565,7 @@ Integrated Intel GPUs, for example, have no temperature, power, VRAM or PCIe lin
 ![History graph](docs/images/igtop-history.png)
 
 The graph follows the engine with the highest peak on screen, named at its left (`vcs0` above),
-with that peak and how long the visible stretch covers (`last 1m14s`). Each column is the **mean
+with that peak and how long the visible stretch covers (`last 1m09s`). Each column is the **mean
 over one second**, whatever the sampling interval, and the newest second is at the right edge. Ten
 minutes are kept; a wider terminal shows more of them.
 
