@@ -5,19 +5,19 @@
 //! length and once by hue. A 60% bar is visibly warmer at the tip than a 40%
 //! one even before the number is read.
 //!
-//! The ramp is pastel: high lightness, restrained saturation. Saturated
-//! terminal colours vibrate against a dark ground and tire the eye on a panel
-//! that is meant to be glanced at all day.
+//! The colours are istop's since its 0.5.1: the pastels igtop started with,
+//! given more saturation and a little less lightness, so parts of a bar can be
+//! told apart. The hues are unchanged, so every colour means what it did before.
 
 use ratatui::style::Color;
 
 /// Anchors for the gradient, as (position 0..1, RGB). Interpolated between.
 const RAMP: [(f64, (u8, u8, u8)); 5] = [
-    (0.00, (167, 230, 170)), // mint
-    (0.35, (214, 230, 158)), // chartreuse
-    (0.60, (242, 216, 158)), // amber
-    (0.80, (243, 186, 152)), // peach
-    (1.00, (238, 155, 155)), // soft red
+    (0.00, (112, 212, 124)), // green
+    (0.35, (190, 218, 92)),  // chartreuse
+    (0.60, (240, 192, 96)),  // amber
+    (0.80, (240, 152, 104)), // orange
+    (1.00, (232, 112, 112)), // red
 ];
 
 fn lerp(a: u8, b: u8, k: f64) -> u8 {
@@ -54,12 +54,12 @@ pub const CHROME: Color = Color::Rgb(68, 78, 92);
 pub const DIM: Color = Color::Rgb(108, 120, 136);
 pub const LABEL: Color = Color::Rgb(150, 163, 180);
 pub const TEXT: Color = Color::Rgb(201, 211, 223);
-pub const TITLE: Color = Color::Rgb(158, 216, 224); // pastel cyan
-pub const BLUE: Color = Color::Rgb(168, 197, 235); // pastel blue
-pub const MINT: Color = Color::Rgb(167, 230, 170);
-pub const WARN: Color = Color::Rgb(238, 155, 155);
-pub const AMBER: Color = Color::Rgb(242, 216, 158);
-pub const VIOLET: Color = Color::Rgb(198, 180, 236);
+pub const TITLE: Color = Color::Rgb(96, 196, 212); // cyan
+pub const BLUE: Color = Color::Rgb(111, 163, 232);
+pub const MINT: Color = Color::Rgb(112, 212, 124); // green
+pub const WARN: Color = Color::Rgb(232, 128, 128); // red
+pub const AMBER: Color = Color::Rgb(240, 192, 96);
+pub const VIOLET: Color = Color::Rgb(169, 139, 230);
 
 pub const EIGHTHS: [&str; 8] = ["▏", "▎", "▍", "▌", "▋", "▊", "▉", "█"];
 pub const TRACK_CH: &str = "░";
