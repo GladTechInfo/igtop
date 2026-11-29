@@ -1,6 +1,6 @@
 pkgbase = igtop
 	pkgdesc = Terminal monitor for Intel (i915) and AMD (amdgpu) GPUs, with per-engine utilisation and per-container attribution
-	pkgver = 0.2.1
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://github.com/GladTechInfo/igtop
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = igtop
 	depends = glibc
 	optdepends = hwdata: GPU model names
 	options = !debug
-	source = igtop-0.2.1.tar.gz::https://github.com/GladTechInfo/igtop/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = 8ca6c67fd20129b38ab310726c955d764b0da4bbcd5e27cfc4b8db7769d6525f
+	source = igtop-0.2.3.tar.gz::https://github.com/GladTechInfo/igtop/archive/refs/tags/v0.2.3.tar.gz
+	sha256sums = 9afbb561fe5256add06549f35901b60162cf223ac7ea79238918a3b3867fccdf
 
 pkgname = igtop
