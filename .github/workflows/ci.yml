@@ -37,8 +37,18 @@ jobs:
           if command -v curl >/dev/null || command -v wget >/dev/null; then exit 0; fi
           if command -v apt-get >/dev/null; then apt-get update -qq && apt-get install -y -qq curl ca-certificates; fi
           if command -v zypper >/dev/null; then zypper --non-interactive install curl; fi
+      # A release push races the Release workflow: for its 4-7 minutes the
+      # new release is "latest" but has no files yet, so the download 404s.
+      # Try again every 30 s for up to 10 minutes before calling it a failure.
       - name: Install
-        run: sh install.sh
+        run: |
+          n=0
+          until sh install.sh; do
+            n=$((n + 1))
+            if [ "$n" -ge 20 ]; then exit 1; fi
+            echo "install failed (attempt $n of 20); the release may still be uploading - retrying in 30 s"
+            sleep 30
+          done
       - name: Run
         run: igtop --version
       - name: Remove
